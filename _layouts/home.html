@@ -81,7 +81,10 @@ layout: default
     <p class="section-desc">{{ site.i18n[site.lang].quotes_desc }}</p>
 
     <div class="quote-grid">
-      {% assign home_quotes = site.quotes | sort: 'date' | reverse %}
+      {% assign home_quotes = "" | split: "" %}
+      {% if site.quotes and site.quotes.size > 0 %}
+        {% assign home_quotes = site.quotes | sort: 'date' | reverse %}
+      {% endif %}
       {% for q in home_quotes limit: 3 %}
         {% assign q_url = q.url %}
         {% assign q_title = q.title %}
