@@ -11,7 +11,10 @@ permalink: /quotes/
 <section class="section" style="padding-top: 1rem;">
   <div class="container">
     <div class="quote-grid">
-      {% assign all_quotes = site.quotes | sort: 'date' | reverse %}
+      {% assign all_quotes = "" | split: "" %}
+      {% if site.quotes and site.quotes.size > 0 %}
+        {% assign all_quotes = site.quotes | sort: 'date' | reverse %}
+      {% endif %}
       {% for q in all_quotes %}
         {% assign q_url = q.url %}
         {% assign q_title = q.title %}
