@@ -1,0 +1,91 @@
+---
+# Post layout — renders a single blog article.
+layout: default
+---
+
+<article class="post container reveal" itemscope itemtype="https://schema.org/BlogPosting">
+
+  <!-- Article header: category, title, meta -->
+  <header class="post-header">
+    {% if post.category or page.category %}
+      <a class="post-category" href="{{ '/blogs/' | relative_url }}#{{ page.category | slugify }}">
+        {{ page.category | default: post.category }}
+      </a>
+    {% endif %}
+
+    <h1 class="post-title" itemprop="headline">{{ page.title }}</h1>
+
+    <div class="post-meta">
+      <img class="post-avatar" src="{{ site.author.avatar | relative_url }}" alt="{{ site.author.name }}" loading="lazy" width="40" height="40">
+      <div>
+        <span class="post-author" itemprop="author">{{ site.author.name }}</span>
+        <span class="post-date" itemprop="datePublished" content="{{ page.date | date_to_xmlschema }}">
+          {{ site.i18n[site.lang].posted_on }} {{ page.date | date: "%b %-d, %Y" }}
+        </span>
+      </div>
+      <span class="post-reading-time" aria-label="reading time">
+        {% assign words = content | number_of_words %}
+        {% assign minutes = words | divided_by: 200 | plus: 1 %}
+        {{ minutes }} {{ site.i18n[site.lang].read_time }}
+      </span>
+    </div>
+  </header>
+
+  <!-- Optional cover image -->
+  {% if page.cover %}
+    <img class="post-cover" src="{{ page.cover }}" alt="{{ page.cover_alt | default: page.title }}"
+         loading="lazy" decoding="async"
+         srcset="{{ page.cover }}&w=800 800w, {{ page.cover }}&w=1600 1600w"
+         sizes="(max-width: 720px) 100vw, 720px">
+  {% endif %}
+
+  <!-- Article body -->
+  <div class="post-content" itemprop="articleBody">
+    {{ content }}
+  </div>
+
+  <!-- Tags -->
+  {% if page.tags.size > 0 %}
+    <ul class="post-tags" aria-label="{{ site.i18n[site.lang].tags }}">
+      {% for tag in page.tags %}
+        <li><a href="{{ '/blogs/' | relative_url }}#{{ tag | slugify }}">#{{ tag }}</a></li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  <!-- Social sharing -->
+  {% include share.html %}
+
+  <!-- Previous / Next -->
+  {% include post-nav.html %}
+
+  <!-- Related posts -->
+  <!-- Related posts (computed at layout level; collections can't be
+       referenced inside includes without hitting the optimized-include bug) -->
+  {% assign related = '' | split: '' %}
+  {% for p in site.posts %}
+    {% if p.url != page.url and p.category == page.category %}
+      {% assign related = related | push: p %}
+    {% endif %}
+  {% endfor %}
+  {% if related.size > 0 %}
+  <section class="related section" aria-label="{{ site.i18n[site.lang].related }}">
+    <div class="container">
+      <h2 class="section-title">{{ site.i18n[site.lang].related }}</h2>
+      <div class="card-grid">
+        {% for p in related limit: 3 %}
+          {% assign card_url = p.url %}
+          {% assign card_title = p.title %}
+          {% assign card_excerpt = p.excerpt %}
+          {% assign card_category = p.category %}
+          {% assign card_cover = p.cover %}
+          {% assign card_cover_alt = p.cover_alt %}
+          {% assign card_date = p.date %}
+          {% assign card_reading_time = p.reading_time %}
+          {% include post-card.html %}
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+</article>

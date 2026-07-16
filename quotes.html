@@ -1,0 +1,26 @@
+---
+# Quotes archive — grid of all quote cards from the _quotes collection.
+# Iterates site.quotes at page level (collections can't be referenced inside
+# includes without hitting Jekyll's optimized-include recursion bug).
+layout: page
+title: "Quotes"
+subtitle: "A growing collection of words that stay with you — English & Hindi."
+permalink: /quotes/
+---
+
+<section class="section" style="padding-top: 1rem;">
+  <div class="container">
+    <div class="quote-grid">
+      {% assign all_quotes = site.quotes | sort: 'date' | reverse %}
+      {% for q in all_quotes %}
+        {% assign q_url = q.url %}
+        {% assign q_title = q.title %}
+        {% assign q_content = q.content %}
+        {% assign q_author = q.author %}
+        {% assign q_lang = q.lang %}
+        {% assign q_tags = q.tags | join: " " %}
+        {% include quote-card.html %}
+      {% endfor %}
+    </div>
+  </div>
+</section>

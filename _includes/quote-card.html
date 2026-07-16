@@ -1,0 +1,18 @@
+<!-- ===========================================================================
+     quote-card.html — a single quote card (EN or HI).
+     READS GLOBAL VARIABLES set by the caller: q_url, q_title, q_content,
+     q_author, q_lang, q_tags (tags as a space-joined string).
+     ============================================================================ -->
+<figure class="card quote-card reveal{% if q_lang == 'hi' %} lang-hi{% endif %}">
+  <span class="quote-mark" aria-hidden="true">“</span>
+  <blockquote class="quote-text">{{ q_content | strip_html }}</blockquote>
+  {% if q_author %}
+    <figcaption class="quote-author">— {{ q_author }}</figcaption>
+  {% endif %}
+  {% if q_tags %}
+    <div class="quote-tags">
+      {% assign tag_list = q_tags | split: " " %}
+      {% for t in tag_list %}<span class="mini-tag">#{{ t }}</span>{% endfor %}
+    </div>
+  {% endif %}
+</figure>

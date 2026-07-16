@@ -1,0 +1,37 @@
+---
+# Blogs archive — full list of all posts with category anchors.
+# Uses site.posts directly (jekyll-paginate only paginates the site index,
+# so a custom /blogs/ path lists everything to keep every card visible).
+layout: page
+title: "Blogs"
+subtitle: "Every essay, ordered newest first."
+permalink: /blogs/
+---
+
+<!-- Category index: anchors let filter links jump here -->
+<div class="chips" id="blog-filters-static">
+  <a class="chip" href="#all">All</a>
+  {% assign cats = site.posts | map: "category" | uniq | compact %}
+  {% for cat in cats %}
+    <a class="chip" href="#{{ cat | slugify }}">{{ cat }}</a>
+  {% endfor %}
+</div>
+
+<div class="card-grid" id="blogs-grid">
+  {% assign all_posts = site.posts | reverse %}
+  {% for post in all_posts %}
+    {% assign card_url = post.url %}
+    {% assign card_title = post.title %}
+    {% assign card_excerpt = post.excerpt %}
+    {% assign card_category = post.category %}
+    {% assign card_cover = post.cover %}
+    {% assign card_cover_alt = post.cover_alt %}
+    {% assign card_date = post.date %}
+    {% assign card_reading_time = post.reading_time %}
+    {% include post-card.html %}
+  {% endfor %}
+</div>
+
+<style>
+  .card-grid { margin-top: var(--space-3); }
+</style>

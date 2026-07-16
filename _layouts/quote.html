@@ -1,0 +1,15 @@
+---
+# Quote layout — renders a single quote as its own page.
+layout: default
+---
+
+<section class="section">
+  <div class="container" style="max-width: 720px;">
+    <figure class="card quote-card reveal lang-{{ page.lang | default: 'en' }}" style="padding: 3rem;">
+      <span class="quote-mark" aria-hidden="true">“</span>
+      <blockquote class="quote-text" style="font-size: 1.8rem;">{{ content | strip_html }}</blockquote>
+      {% if page.author %}<figcaption class="quote-author">— {{ page.author }}</figcaption>{% endif %}
+      <a class="section-link" href="{{ '/quotes/' | relative_url }}" style="margin-top:1rem;display:inline-block;">← {{ site.i18n[site.lang].quotes }}</a>
+    </figure>
+  </div>
+</section>

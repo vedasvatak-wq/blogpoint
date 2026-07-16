@@ -1,0 +1,30 @@
+{% comment %}
+  post-card.html: rounded, shadowed blog card used in grids.
+  Reads global variables set by the caller before the include. This avoids
+  passing params to the include tag, which triggers a recursion bug in
+  Jekyll 4.4's optimized-include when the param is a variable.
+  Caller sets: card_url, card_title, card_excerpt, card_category,
+               card_cover, card_cover_alt, card_date, card_reading_time
+
+  Note: the cover image is rendered as a background-image <div> (not <img>)
+  because <img> tags inside an include called from a for-loop over
+  site.posts render incorrectly in this Jekyll/Liquid build.
+{% endcomment %}
+<article class="card post-card reveal" data-category="{{ card_category | slugify }}" itemscope itemtype="https://schema.org/BlogPosting">
+  <a class="post-card-link" href="{{ card_url | relative_url }}" aria-label="{{ card_title }}">
+    <div class="post-card-media">
+      <div class="media-img" style="background-image:url('{{ card_cover }}');" role="img" aria-label="{{ card_cover_alt | default: card_title }}"></div>
+      {% if card_category %}<span class="card-tag">{{ card_category }}</span>{% endif %}
+    </div>
+
+    <div class="post-card-body">
+      <h3 class="post-card-title" itemprop="headline">{{ card_title }}</h3>
+      <p class="post-card-excerpt">{{ card_excerpt | strip_html | truncatewords: 22 }}</p>
+      <div class="post-card-meta">
+        <span>{{ card_date | date: "%b %-d, %Y" }}</span>
+        <span class="dot" aria-hidden="true">·</span>
+        <span>{{ card_reading_time | default: 1 }} {{ site.i18n[site.lang].read_time }}</span>
+      </div>
+    </div>
+  </a>
+</article>

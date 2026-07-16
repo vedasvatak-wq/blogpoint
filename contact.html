@@ -1,0 +1,65 @@
+---
+# Contact page
+layout: page
+title: "Contact"
+subtitle: "Questions, collaborations, or just a hello — we'd love to hear."
+permalink: /contact/
+---
+
+<div class="contact-grid">
+  <div class="contact-info">
+    <h2>Email</h2>
+    <p><a href="mailto:{{ site.social.email }}">{{ site.social.email }}</a></p>
+
+    <h2>Social</h2>
+    <ul class="contact-social">
+      {% if site.social.twitter %}<li><a href="https://twitter.com/{{ site.social.twitter }}" rel="me">Twitter / X</a></li>{% endif %}
+      {% if site.social.github %}<li><a href="{{ site.social.github }}" rel="me">GitHub</a></li>{% endif %}
+      {% if site.social.linkedin %}<li><a href="{{ site.social.linkedin }}" rel="me">LinkedIn</a></li>{% endif %}
+    </ul>
+  </div>
+
+  <!-- Contact form (UI only) -->
+  <form class="contact-form" onsubmit="return false;" aria-label="Contact form">
+    <label for="c-name">Name</label>
+    <input id="c-name" type="text" placeholder="Your name" required>
+
+    <label for="c-email">Email</label>
+    <input id="c-email" type="email" placeholder="you@example.com" required>
+
+    <label for="c-msg">Message</label>
+    <textarea id="c-msg" rows="5" placeholder="Write something nice…" required></textarea>
+
+    <button class="btn btn-primary" type="submit">Send</button>
+    <p class="contact-note" id="contact-note" role="status"></p>
+  </form>
+</div>
+
+<style>
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem; align-items: start; }
+  .contact-info h2 { font-family: var(--font-serif); margin-top: 1.5rem; }
+  .contact-social { display: flex; flex-direction: column; gap: 0.4rem; list-style: none; padding: 0; }
+  .contact-social a { color: var(--accent-deep); font-weight: 600; }
+  .contact-form { display: flex; flex-direction: column; gap: 0.4rem; }
+  .contact-form label { font-weight: 600; font-size: 0.9rem; color: var(--text-soft); margin-top: 0.6rem; }
+  .contact-form input, .contact-form textarea {
+    padding: 0.7rem 0.9rem; border-radius: 12px; border: 1px solid var(--border-strong);
+    background: var(--bg); color: var(--text); font-family: inherit; font-size: 1rem;
+  }
+  .contact-form input:focus, .contact-form textarea:focus { outline: 2px solid var(--accent); border-color: transparent; }
+  .contact-note { min-height: 1.2em; color: var(--accent-deep); font-size: 0.9rem; }
+  @media (max-width: 640px) { .contact-grid { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  (function () {
+    var form = document.querySelector(".contact-form");
+    if (!form) return;
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var note = document.getElementById("contact-note");
+      note.textContent = "Thanks! This is a demo form — no message was sent.";
+      form.reset();
+    });
+  })();
+</script>

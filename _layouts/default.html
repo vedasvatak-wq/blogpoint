@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en' }}" class="no-js">
+<head>
+  <!-- Site <head>: meta, fonts, SEO, CSS. See _includes/head.html -->
+  {% include head.html %}
+</head>
+
+<body class="{% if page.layout == 'post' %}post-page{% endif %}">
+
+  <!-- Skip link for keyboard / screen-reader users -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Top navigation bar -->
+  {% include header.html %}
+
+  <!-- Primary content. Each layout decides what goes inside. -->
+  <main id="main" class="site-main" role="main">
+    {{ content }}
+  </main>
+
+  <!-- Site footer -->
+  {% include footer.html %}
+
+  <!-- Search index (JSON) for client-side instant search.
+       Built at layout level (site collections can't be referenced inside
+       includes). Consumed by assets/js/search.js. -->
+  <script type="application/json" id="search-data">
+  [
+    {% assign items = site.posts %}
+    {% for item in items %}
+      {
+        "title": {{ item.title | jsonify }},
+        "url": {{ item.url | relative_url | jsonify }},
+        "excerpt": {{ item.excerpt | strip_html | truncatewords: 30 | jsonify }},
+        "category": {{ item.category | jsonify }},
+        "type": "post"
+      }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+    {% if site.posts.size > 0 and site.quotes.size > 0 %},{% endif %}
+    {% for q in site.quotes %}
+      {
+        "title": {{ q.title | jsonify }},
+        "url": {{ q.url | relative_url | jsonify }},
+        "excerpt": {{ q.content | strip_html | truncatewords: 20 | jsonify }},
+        "category": "",
+        "type": "quote"
+      }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]
+  </script>
+
+  <!-- Theme + language + search behaviour -->
+  <script src="{{ '/assets/js/theme.js' | relative_url }}" defer></script>
+  <script src="{{ '/assets/js/lang.js' | relative_url }}" defer></script>
+  <script src="{{ '/assets/js/search.js' | relative_url }}" defer></script>
+</body>
+</html>

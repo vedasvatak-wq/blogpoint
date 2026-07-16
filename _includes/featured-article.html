@@ -1,0 +1,38 @@
+<!-- ===========================================================================
+     featured-article.html — large hero-style featured post.
+     READS GLOBAL VARIABLES set by the caller: feat_url, feat_title,
+     feat_excerpt, feat_category, feat_cover, feat_date.
+     ============================================================================ -->
+{% if feat_url %}
+<section class="featured" aria-label="{{ site.i18n[site.lang].featured }}">
+  <div class="container">
+    <p class="section-eyebrow">{{ site.i18n[site.lang].featured }}</p>
+    <article class="featured-card reveal">
+      <a class="featured-link" href="{{ feat_url | relative_url }}">
+        <div class="featured-media">
+          {% if feat_cover %}
+            <img class="media-img" src="{{ feat_cover }}" alt="{{ feat_cover_alt | default: feat_title }}"
+                 loading="lazy" decoding="async"
+                 srcset="{{ feat_cover }}&w=800 800w, {{ feat_cover }}&w=1600 1600w"
+                 sizes="(max-width: 900px) 100vw, 50vw">
+          {% else %}
+            <div class="featured-placeholder" aria-hidden="true"><span>✦</span></div>
+          {% endif %}
+        </div>
+        <div class="featured-body">
+          {% if feat_category %}<span class="card-tag gold">{{ feat_category }}</span>{% endif %}
+          <h2 class="featured-title">{{ feat_title }}</h2>
+          <p class="featured-excerpt">{{ feat_excerpt | strip_html | truncatewords: 30 }}</p>
+          <div class="featured-meta">
+            <img class="post-avatar" src="{{ site.author.avatar | relative_url }}" alt="{{ site.author.name }}" loading="lazy" width="36" height="36">
+            <span>{{ site.i18n[site.lang].by }} {{ site.author.name }}</span>
+            <span class="dot" aria-hidden="true">·</span>
+            <span>{{ feat_date | date: "%b %-d, %Y" }}</span>
+          </div>
+          <span class="btn btn-primary featured-cta">{{ site.i18n[site.lang].read_more }} →</span>
+        </div>
+      </a>
+    </article>
+  </div>
+</section>
+{% endif %}

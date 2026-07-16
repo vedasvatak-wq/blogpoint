@@ -1,0 +1,13 @@
+---
+# 404 — not found
+layout: page
+title: "404"
+permalink: /404.html
+---
+
+<div class="notfound">
+  <p class="notfound-code">404</p>
+  <h1 class="notfound-title">{{ site.i18n[site.lang].not_found }}</h1>
+  <p class="notfound-desc">{{ site.i18n[site.lang].not_found_desc }}</p>
+  <a class="btn btn-primary" href="{{ '/' | relative_url }}">{{ site.i18n[site.lang].back_home }}</a>
+</div>

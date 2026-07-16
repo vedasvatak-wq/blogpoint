@@ -1,0 +1,19 @@
+<!-- ===========================================================================
+     newsletter.html — newsletter capture (UI only, no backend).
+     ============================================================================ -->
+<section class="newsletter section" aria-label="{{ site.i18n[site.lang].newsletter }}">
+  <div class="container">
+    <div class="newsletter-card reveal">
+      <span class="newsletter-icon" aria-hidden="true">✉</span>
+      <h2 class="newsletter-title">{{ site.i18n[site.lang].newsletter }}</h2>
+      <p class="newsletter-desc">{{ site.i18n[site.lang].newsletter_desc }}</p>
+      <form class="newsletter-form" onsubmit="return false;" aria-label="Newsletter signup">
+        <label class="visually-hidden" for="nl-email">{{ site.i18n[site.lang].email_placeholder }}</label>
+        <input id="nl-email" class="newsletter-input" type="email"
+               placeholder="{{ site.i18n[site.lang].email_placeholder }}" required>
+        <button class="btn btn-primary" type="submit">{{ site.i18n[site.lang].subscribe }}</button>
+      </form>
+      <p class="newsletter-note" id="nl-note" role="status"></p>
+    </div>
+  </div>
+</section>

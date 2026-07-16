@@ -1,0 +1,38 @@
+<!-- ===========================================================================
+     footer.html — site footer with nav, social, and newsletter CTA.
+     ============================================================================ -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="{{ '/' | relative_url }}">
+        <span class="brand-mark" aria-hidden="true">❖</span>
+        <span class="brand-name">{{ site.title }}</span>
+      </a>
+      <p class="footer-tagline">{{ site.description }}</p>
+    </div>
+
+    <nav class="footer-nav" aria-label="Footer">
+      <h3>Pages</h3>
+      <ul>
+        {% for item in site.nav %}
+          <li><a href="{{ item.url | relative_url }}">{{ site.i18n[site.lang][item.title | downcase] | default: item.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+
+    <div class="footer-social">
+      <h3>Connect</h3>
+      <ul class="social-list">
+        {% if site.social.twitter %}<li><a href="https://twitter.com/{{ site.social.twitter }}" rel="me" aria-label="Twitter">Twitter</a></li>{% endif %}
+        {% if site.social.github %}<li><a href="{{ site.social.github }}" rel="me" aria-label="GitHub">GitHub</a></li>{% endif %}
+        {% if site.social.linkedin %}<li><a href="{{ site.social.linkedin }}" rel="me" aria-label="LinkedIn">LinkedIn</a></li>{% endif %}
+        {% if site.social.email %}<li><a href="mailto:{{ site.social.email }}" aria-label="Email">Email</a></li>{% endif %}
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>© {{ site.time | date: "%Y" }} {{ site.title }}. {{ site.i18n[site.lang].all_rights | default: "All rights reserved." }}</p>
+    <p class="footer-credit">Built with Jekyll · Designed for readers.</p>
+  </div>
+</footer>

@@ -1,0 +1,69 @@
+/* ============================================================================
+   BlogPoint — responsive.css
+   Breakpoints:
+     ≤ 900px  tablet
+     ≤ 640px  mobile
+   ============================================================================ */
+
+/* ---------------------------------------------------------------------------
+   Tablet
+   --------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  :root { --space-6: 4rem; --space-5: 2.5rem; }
+
+  .featured-link { grid-template-columns: 1fr; }
+  .featured-media { min-height: 240px; }
+
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
+}
+
+/* ---------------------------------------------------------------------------
+   Mobile
+   --------------------------------------------------------------------------- */
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+
+  .container { padding-inline: 1.1rem; }
+
+  /* Collapse primary nav into a slide-down panel */
+  .nav {
+    position: absolute;
+    top: var(--header-h);
+    left: 0; right: 0;
+    flex-direction: column;
+    gap: 0;
+    background: var(--bg-elevated);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+    padding: var(--space-2);
+    transform: translateY(-12px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+  }
+  .nav.open { opacity: 1; transform: none; pointer-events: auto; }
+  .nav-link { padding: 0.8rem 1rem; border-radius: var(--radius-sm); }
+
+  /* Hide the search icon on very small screens to save space (kept functional) */
+  .search-toggle { display: none; }
+
+  .hero-actions { flex-direction: column; align-items: stretch; }
+  .hero-actions .btn { justify-content: center; }
+
+  .card-grid, .quote-grid { grid-template-columns: 1fr; }
+  .author-card { flex-direction: column; text-align: center; }
+  .author-social { justify-content: center; }
+  .footer-grid { grid-template-columns: 1fr; gap: var(--space-3); }
+  .footer-bottom { flex-direction: column; }
+
+  .post-nav { grid-template-columns: 1fr; }
+  .post-nav-link.next { text-align: left; }
+
+  .section-head { flex-direction: column; align-items: flex-start; gap: 0.2rem; }
+}
+
+/* Show the mobile menu toggle only on small screens */
+@media (min-width: 641px) {
+  .menu-toggle { display: none; }
+}

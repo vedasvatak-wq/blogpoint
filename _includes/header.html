@@ -1,0 +1,60 @@
+<!-- ===========================================================================
+     header.html — sticky top navigation with language + theme toggles.
+     ============================================================================ -->
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <!-- Brand -->
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} home">
+      <span class="brand-mark" aria-hidden="true">❖</span>
+      <span class="brand-name">{{ site.title }}</span>
+    </a>
+
+    <!-- Primary nav -->
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      {% for item in site.nav %}
+        <a class="nav-link{% if item.url == page.url %} active{% endif %}" href="{{ item.url | relative_url }}">
+          {{ site.i18n[site.lang][item.title | downcase] | default: item.title }}
+        </a>
+      {% endfor %}
+    </nav>
+
+    <!-- Utilities: language, theme, search, mobile menu -->
+    <div class="header-utils">
+      <!-- Language switcher -->
+      <button class="icon-btn lang-toggle" id="lang-toggle" type="button"
+              aria-label="{{ site.i18n[site.lang].language }}"
+              title="{{ site.i18n[site.lang].language }}">
+        🌐
+      </button>
+
+      <!-- Theme toggle -->
+      <button class="icon-btn theme-toggle" id="theme-toggle" type="button"
+              aria-label="Toggle theme" title="Toggle theme">
+        <span class="theme-icon-light">☀</span>
+        <span class="theme-icon-dark">☾</span>
+      </button>
+
+      <!-- Search trigger -->
+      <button class="icon-btn search-toggle" id="search-toggle" type="button"
+              aria-label="{{ site.i18n[site.lang].search }}" aria-expanded="false">
+        🔍
+      </button>
+
+      <!-- Mobile menu trigger -->
+      <button class="icon-btn menu-toggle" id="menu-toggle" type="button"
+              aria-label="Menu" aria-expanded="false" aria-controls="primary-nav">
+        <span class="hamburger"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Slide-down search bar -->
+  <div class="search-bar" id="search-bar" hidden>
+    <div class="container">
+      <input type="search" id="search-input" class="search-input"
+             placeholder="{{ site.i18n[site.lang].search_placeholder }}"
+             autocomplete="off" aria-label="{{ site.i18n[site.lang].search }}">
+      <div id="search-results" class="search-results" role="listbox"></div>
+    </div>
+  </div>
+</header>

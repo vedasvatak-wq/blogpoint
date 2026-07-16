@@ -1,0 +1,20 @@
+<!-- ===========================================================================
+     author-intro.html — the author profile block shown on the homepage.
+     ============================================================================ -->
+<section class="author-section section" aria-label="{{ site.i18n[site.lang].author_intro }}">
+  <div class="container">
+    <div class="author-card reveal">
+      <img class="author-avatar" src="{{ site.author.avatar | relative_url }}" alt="{{ site.author.name }}" loading="lazy" width="96" height="96">
+      <div class="author-info">
+        <p class="section-eyebrow gold">{{ site.i18n[site.lang].author_intro }}</p>
+        <h2 class="author-name">{{ site.author.name }}</h2>
+        <p class="author-bio">{{ site.author.bio }}</p>
+        <div class="author-social">
+          {% if site.social.twitter %}<a href="https://twitter.com/{{ site.social.twitter }}" rel="me">Twitter</a>{% endif %}
+          {% if site.social.github %}<a href="{{ site.social.github }}" rel="me">GitHub</a>{% endif %}
+          {% if site.social.linkedin %}<a href="{{ site.social.linkedin }}" rel="me">LinkedIn</a>{% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

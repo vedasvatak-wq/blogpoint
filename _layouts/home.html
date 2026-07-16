@@ -1,0 +1,102 @@
+---
+# Home layout — the landing experience.
+# All collection iteration happens HERE (page/layout level). Card includes
+# read global variables (set via {% assign %} just before each include),
+# because passing variable params to {% include %} triggers a recursion bug
+# in Jekyll 4.4's optimized-include tag.
+layout: default
+---
+
+<section class="hero has-image" aria-label="Intro"
+         style="background-image:url('{{ site.hero_image }}');"
+         role="img" aria-label="{{ site.hero_image_alt }}">
+  <div class="hero-overlay"></div>
+  <div class="container hero-inner reveal">
+    <p class="hero-eyebrow">{{ site.i18n[site.lang].featured }}</p>
+    <p class="hero-eyebrow">{{ site.i18n[site.lang].featured }}</p>
+    <h1 class="hero-title">{{ page.hero_title | default: "Words worth your time." }}</h1>
+    <p class="hero-subtitle">{{ page.hero_subtitle | default: "A calm corner of the web for essays and quotes — in English and Hindi." }}</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{{ '/blogs/' | relative_url }}">{{ site.i18n[site.lang].latest }}</a>
+      <a class="btn btn-ghost" href="{{ '/about/' | relative_url }}">{{ site.i18n[site.lang].about }}</a>
+    </div>
+  </div>
+</section>
+
+<!-- Featured article -->
+{% assign featured = site.posts | where: "featured", true | sort: "date" | reverse | first %}
+{% if featured %}
+  {% assign feat_url = featured.url %}
+  {% assign feat_title = featured.title %}
+  {% assign feat_excerpt = featured.excerpt %}
+  {% assign feat_category = featured.category %}
+  {% assign feat_cover = featured.cover %}
+  {% assign feat_cover_alt = featured.cover_alt %}
+  {% assign feat_date = featured.date %}
+  {% include featured-article.html %}
+{% endif %}
+
+<!-- Latest blogs grid -->
+<section class="latest section" aria-label="{{ site.i18n[site.lang].latest }}">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title">{{ site.i18n[site.lang].latest }}</h2>
+      <a class="section-link" href="{{ '/blogs/' | relative_url }}">{{ site.i18n[site.lang].all_posts }} →</a>
+    </div>
+
+    {% assign categories = site.posts | map: "category" | uniq | compact %}
+    {% if categories.size > 0 %}
+      <div class="chips" id="blog-filters">
+        <button class="chip active" data-filter="all">{{ site.i18n[site.lang].all_posts }}</button>
+        {% for cat in categories %}
+          <button class="chip" data-filter="{{ cat | slugify }}">{{ cat }}</button>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="card-grid" id="latest-grid">
+      {% assign latest = site.posts | reverse %}
+      {% for post in latest limit: 6 %}
+        {% assign card_url = post.url %}
+        {% assign card_title = post.title %}
+        {% assign card_excerpt = post.excerpt %}
+        {% assign card_category = post.category %}
+        {% assign card_cover = post.cover %}
+        {% assign card_cover_alt = post.cover_alt %}
+        {% assign card_date = post.date %}
+        {% assign card_reading_time = post.content | number_of_words | divided_by: 200 | plus: 1 %}
+        {% include post-card.html %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Featured quotes -->
+<section class="quotes section" aria-label="{{ site.i18n[site.lang].quotes_title }}">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title">{{ site.i18n[site.lang].quotes_title }}</h2>
+      <a class="section-link" href="{{ '/quotes/' | relative_url }}">{{ site.i18n[site.lang].quotes }} →</a>
+    </div>
+    <p class="section-desc">{{ site.i18n[site.lang].quotes_desc }}</p>
+
+    <div class="quote-grid">
+      {% assign home_quotes = site.quotes | sort: 'date' | reverse %}
+      {% for q in home_quotes limit: 3 %}
+        {% assign q_url = q.url %}
+        {% assign q_title = q.title %}
+        {% assign q_content = q.content %}
+        {% assign q_author = q.author %}
+        {% assign q_lang = q.lang %}
+        {% assign q_tags = q.tags | join: " " %}
+        {% include quote-card.html %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Author introduction -->
+{% include author-intro.html %}
+
+<!-- Newsletter (UI only) -->
+{% include newsletter.html %}
