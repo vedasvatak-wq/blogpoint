@@ -129,17 +129,14 @@ layout: default
       {% assign qotd = q_sorted[day_index] %}
     {% endif %}
 
+    {% if qotd %}
     <figure class="qotd-card reveal{% if qotd.lang == 'hi' %} lang-hi{% endif %}">
       <span class="qotd-mark" aria-hidden="true">“</span>
-      {% if qotd %}
-        <blockquote class="qotd-text">{{ qotd.content | strip_html }}</blockquote>
-        <figcaption class="qotd-author">— {{ qotd.author | default: site.author.name }}</figcaption>
-      {% else %}
-        <blockquote class="qotd-text">Words that touch the soul outlive the moment they were written.</blockquote>
-        <figcaption class="qotd-author">— {{ site.author.name }}</figcaption>
-      {% endif %}
+      <blockquote class="qotd-text">{{ qotd.content | strip_html }}</blockquote>
+      <figcaption class="qotd-author">— {{ qotd.author | default: site.author.name }}</figcaption>
       <a class="qotd-link" href="{{ '/quotes/' | relative_url }}">{{ site.i18n[site.lang].quotes }} →</a>
     </figure>
+    {% endif %}
   </div>
 </section>
 

@@ -8,19 +8,25 @@ permalink: /quotes/
 
 <div class="quote-masonry">
   {% assign all_quotes = site.quotes | sort: 'date' | reverse %}
-  {% for q in all_quotes %}
-    {% assign q_url = q.url %}
-    {% assign q_title = q.title %}
-    {% assign q_content = q.content %}
-    {% assign q_author = q.author %}
-    {% assign q_lang = q.lang | default: 'en' %}
-    {% assign q_tags = q.tags | join: ' ' %}
-    {% assign q_image = q.image %}
-    {% assign q_image_alt = q.image_alt %}
-    {% assign q_category = q.category %}
-    {% assign q_date = q.date %}
-    {% include quote-card.html %}
-  {% endfor %}
+  {% if all_quotes.size > 0 %}
+    {% for q in all_quotes %}
+      {% assign q_url = q.url %}
+      {% assign q_title = q.title %}
+      {% assign q_content = q.content %}
+      {% assign q_author = q.author %}
+      {% assign q_lang = q.lang | default: 'en' %}
+      {% assign q_tags = q.tags | join: ' ' %}
+      {% assign q_image = q.image %}
+      {% assign q_image_alt = q.image_alt %}
+      {% assign q_category = q.category %}
+      {% assign q_date = q.date %}
+      {% include quote-card.html %}
+    {% endfor %}
+  {% else %}
+    <p style="color: var(--text-soft); text-align: center; padding: var(--space-5) 0;">
+      No quotes yet. Check back soon for words that stay with you.
+    </p>
+  {% endif %}
 </div>
 
 <style>
