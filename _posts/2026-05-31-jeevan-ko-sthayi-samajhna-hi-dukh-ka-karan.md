@@ -4,7 +4,6 @@ cover: "https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format
 cover_alt: "शांत नदी और सूर्योदय का मनमोहक दृश्य"
 title: "जीवन को स्थायी समझना ही दुःख का कारण"
 date: 2026-05-31
-author: "हनी टाक"
 lang: hi
 categories:
   - विचार

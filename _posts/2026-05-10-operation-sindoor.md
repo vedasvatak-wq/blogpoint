@@ -4,7 +4,6 @@ cover: "https://images.unsplash.com/photo-1545459720-aac8509eb02c?auto=format&fi
 cover_alt: "राष्ट्रीय ध्वज और भारतीय सशस्त्र बलों के प्रति सम्मान"
 title: "ऑपरेशन सिंदूर"
 date: 2026-05-10
-author: "हनी टाक"
 lang: hi
 categories:
   - राष्ट्र

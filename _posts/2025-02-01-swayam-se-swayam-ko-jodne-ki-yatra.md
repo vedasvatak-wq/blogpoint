@@ -4,7 +4,6 @@ cover: "https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format
 cover_alt: "जंगल में अकेला रास्ता और आत्म-चिंतन"
 title: "स्वयं से स्वयं को जोड़ने की यात्रा"
 date: 2025-02-01
-author: "हनी टाक"
 lang: hi
 categories:
   - अध्यात्म

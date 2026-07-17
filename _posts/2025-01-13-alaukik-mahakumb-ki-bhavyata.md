@@ -4,7 +4,6 @@ cover: "https://images.unsplash.com/photo-1540202404-a2f29016b523?auto=format&fi
 cover_alt: "त्रिवेणी संगम और गंगा का भव्य दृश्य"
 title: "अलौकिक महाकुंभ की भव्यता"
 date: 2025-01-13
-author: "हनी टाक"
 lang: hi
 categories:
   - अध्यात्म

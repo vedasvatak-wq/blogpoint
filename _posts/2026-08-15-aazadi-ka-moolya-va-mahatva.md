@@ -4,7 +4,6 @@ cover: "https://images.unsplash.com/photo-1532453288672-3a27e9be9efd?auto=format
 cover_alt: "भारतीय राष्ट्रीय ध्वज और स्वतंत्रता"
 title: "आजादी का मूल्य व महत्व"
 date: 2026-08-15
-author: "हनी टाक"
 lang: hi
 categories:
   - राष्ट्र

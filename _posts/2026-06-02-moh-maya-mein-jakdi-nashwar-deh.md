@@ -4,7 +4,6 @@ cover: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format
 cover_alt: "कोहरे से ढके पर्वत और आध्यात्मिक शांति"
 title: "मोह माया में जकड़ी नश्वर देह"
 date: 2026-06-02
-author: "हनी टाक"
 lang: hi
 categories:
   - अध्यात्म

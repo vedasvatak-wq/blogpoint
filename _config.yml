@@ -1,0 +1,194 @@
+# ============================================================================
+# BlogPoint — Custom Jekyll Configuration
+# A premium bilingual (EN / HI) publishing platform with a clean,
+# Apple-inspired aesthetic. No Minima, no Bootstrap, no jQuery.
+# ============================================================================
+
+title: "BlogPoint"
+lang: "en"
+
+# ----------------------------------------------------------------------------
+# Imagery (royalty-free, via Unsplash). Optimized with auto=format + fit=crop.
+# ----------------------------------------------------------------------------
+hero_image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=2000&q=70"
+hero_image_alt: "A calm lake surrounded by misty mountains at sunrise"
+description: >-
+  A premium bilingual Hindi & English blog by Honey Tak featuring thoughtful essays,
+  quotes, philosophy, spirituality, and life reflections.
+baseurl: "/blogpoint"            # Subpath of site, e.g. /blogpoint. Leave empty for root.
+url: "https://vedasvatak-wq.github.io"   # Update to your GitHub Pages URL.
+markdown: kramdown
+highlighter: rouge
+permalink: /blog/:year/:month/:day/:title/   # Pretty, readable post URLs
+
+# Note: the Blogs page lists all posts directly (no pagination plugin),
+# so every card's featured image is always visible.
+
+# Exclude build artifacts and dev files from the generated site
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor
+  - .gitignore
+  - tools
+  - _site
+
+# Build settings
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+# ----------------------------------------------------------------------------
+# Site-wide defaults
+# ----------------------------------------------------------------------------
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+      comments: false
+  - scope:
+      path: ""
+      type: "pages"
+    values:
+      layout: "page"
+
+# ----------------------------------------------------------------------------
+# Branding & author
+# ----------------------------------------------------------------------------
+author:
+  name: "हनी टाक"
+  bio: "हनी टाक एक हिंदी रचनाकार और विचारक हैं, जो जीवन, भक्ति और मानवीय भावनाओं पर कविताएँ और निबंध लिखते हैं।"
+  avatar: "/assets/images/avatar.svg"
+  twitter: "blogpoint"
+  github: "blogpoint"
+  linkedin: "blogpoint"
+
+# Social links shown in the footer / contact page
+social:
+  twitter: "blogpoint"
+  github: "https://github.com/blogpoint"
+  linkedin: "https://www.linkedin.com/company/blogpoint"
+  email: "hello@blogpoint.example.com"
+
+# Twitter / Open Graph defaults for jekyll-seo-tag
+twitter:
+  username: "blogpoint"
+image: "/assets/images/avatar.svg"
+
+# ----------------------------------------------------------------------------
+# Navigation
+# ----------------------------------------------------------------------------
+nav:
+  - title: "Home"
+    url: "/"
+    lang: "en"
+  - title: "Blogs"
+    url: "/blogs/"
+    lang: "en"
+  - title: "Quotes"
+    url: "/quotes/"
+    lang: "en"
+  - title: "About"
+    url: "/about/"
+    lang: "en"
+  - title: "Contact"
+    url: "/contact/"
+    lang: "en"
+
+# ----------------------------------------------------------------------------
+# UI strings (bilingual). Accessed via site.i18n[lang][key].
+# ----------------------------------------------------------------------------
+i18n:
+  en:
+    home: "Home"
+    blogs: "Blogs"
+    quotes: "Quotes"
+    about: "About"
+    contact: "Contact"
+    featured: "Featured"
+    latest: "लेख पढ़ें"
+    read_more: "Read more"
+    read_time: "min read"
+    by: "by"
+    related: "Related Posts"
+    previous: "Previous"
+    next: "Next"
+    newsletter: "Newsletter"
+    newsletter_desc: "Get new essays and quotes in your inbox. No spam, ever."
+    subscribe: "Subscribe"
+    email_placeholder: "you@example.com"
+    search: "Search"
+    search_placeholder: "Search articles…"
+    categories: "Categories"
+    tags: "Tags"
+    all_posts: "All Posts"
+    no_results: "No results found."
+    language: "Language"
+    light: "Light"
+    dark: "Dark"
+    back_home: "Back to Home"
+    author_intro: "Meet the author"
+    quotes_title: "Words that stay with you"
+    quotes_desc: "A growing collection of curated quotes — in English and Hindi."
+    about_site: "About BlogPoint"
+    contact_title: "Get in touch"
+    not_found: "Page not found"
+    not_found_desc: "The page you are looking for drifted away. Let's get you back."
+    posted_on: "Posted on"
+    share: "Share"
+    table_of_contents: "Contents"
+  hi:
+    home: "होम"
+    blogs: "ब्लॉग"
+    quotes: "विचार"
+    about: "परिचय"
+    contact: "संपर्क"
+    featured: "चुनिंदा"
+    latest: "ताज़ा लेख"
+    read_more: "और पढ़ें"
+    read_time: "मिनट पठन"
+    by: "लेखक"
+    related: "संबंधित लेख"
+    previous: "पिछला"
+    next: "अगला"
+    newsletter: "न्यूज़लेटर"
+    newsletter_desc: "नए लेख और विचार सीधे अपने इनबॉक्स में पाएँ। बिना किसी स्पैम के।"
+    subscribe: "सब्सक्राइब"
+    email_placeholder: "आपका@उदाहरण.कॉम"
+    search: "खोजें"
+    search_placeholder: "लेख खोजें…"
+    categories: "श्रेणियाँ"
+    tags: "टैग"
+    all_posts: "सभी लेख"
+    no_results: "कोई परिणाम नहीं मिला।"
+    language: "भाषा"
+    light: "लाइट"
+    dark: "डार्क"
+    back_home: "होम पर वापस"
+    author_intro: "लेखक से मिलें"
+    quotes_title: "वे शब्द जो साथ रहते हैं"
+    quotes_desc: "चुनिंदा विचारों का संग्रह — अंग्रेज़ी और हिंदी में।"
+    about_site: "BlogPoint के बारे में"
+    contact_title: "संपर्क करें"
+    not_found: "पृष्ठ नहीं मिला"
+    not_found_desc: "जिस पृष्ठ को आप ढूँढ़ रहे हैं, वह यहाँ नहीं है। चलिए वापस चलते हैं।"
+    posted_on: "प्रकाशित"
+    share: "शेयर"
+    table_of_contents: "विषय-सूची"
+
+# ----------------------------------------------------------------------------
+# Collections: use 'quotes' for standalone quote cards.
+# ----------------------------------------------------------------------------
+collections:
+  quotes:
+    output: true
+    permalink: /quotes/:slug/
+
+# ----------------------------------------------------------------------------
+# Theme: we ship a fully custom theme — no remote theme, no Minima.
+# ----------------------------------------------------------------------------
+theme: null

@@ -4,7 +4,6 @@ cover: "https://images.unsplash.com/photo-1457089328109-e5d9bd499191?auto=format
 cover_alt: "लाल गुलाब का फूल और नरम पृष्ठभूमि"
 title: "गुलाब का फूल और जीवन दर्शन"
 date: 2026-06-03
-author: "हनी टाक"
 lang: hi
 categories:
   - विचार
