@@ -1,31 +1,71 @@
 /* ============================================================================
    BlogPoint — theme.css
-   Dark mode overrides. Applied when <html data-theme="dark">.
-   The inline bootstrap in head.html sets this before first paint.
+   The DEFAULT (:root, in main.css) is the premium "Honey Tak" dark palette:
+   deep navy #0F172A, near-white #F8FAFC, gold #D4AF37.
+
+   This file provides:
+     1. [data-theme="light"] — the light alternative used by the theme toggle.
+     2. [data-theme="dark"]  — re-affirms the premium dark palette so the
+        toggle can switch back explicitly (and to stay robust if :root ever
+        changes). Values mirror the premium defaults.
+
+   The inline bootstrap in head.html sets data-theme before first paint to
+   avoid a flash of the wrong theme.
    ============================================================================ */
 
-[data-theme="dark"] {
-  --bg:            #16161a;
-  --bg-elevated:   #1F1F25;
-  --surface:       #1C1C22;
-  --text:          #ECECEC;
-  --text-soft:     #B5B5BD;
-  --text-muted:    #8A8A93;
-  --accent:        #D6B083;
-  --accent-deep:   #C69C6D;
-  --accent-soft:   rgba(214, 176, 131, 0.14);
-  --border:        #2A2A31;
-  --border-strong: #3A3A43;
+/* ---------------------------------------------------------------------------
+   Light theme (toggle target) — warm, calm, high-contrast on white.
+   Keeps the same gold accent family so branding stays consistent.
+   --------------------------------------------------------------------------- */
+[data-theme="light"] {
+  --bg:            #FAFAF7;
+  --bg-elevated:   #FFFFFF;
+  --surface:       #FFFFFF;
+  --surface-2:     #F4F1EA;
+  --text:          #14213A;   /* navy ink for a premium feel */
+  --text-soft:     #4A5568;
+  --text-muted:    #8A8A8A;
+  --accent:        #B8962C;   /* slightly deeper gold reads better on white */
+  --accent-deep:   #9A7B22;
+  --accent-soft:   rgba(184, 150, 44, 0.12);
+  --border:        #ECE7DA;
+  --border-strong: #DAD2C0;
 
-  --shadow-sm:  0 1px 2px rgba(0,0,0,0.4), 0 2px 8px rgba(0,0,0,0.35);
-  --shadow-md:  0 6px 18px rgba(0,0,0,0.45), 0 2px 6px rgba(0,0,0,0.35);
-  --shadow-lg:  0 18px 50px rgba(0,0,0,0.55);
+  --shadow-sm:  0 1px 2px rgba(20, 20, 20, 0.04), 0 2px 8px rgba(20, 20, 20, 0.05);
+  --shadow-md:  0 6px 18px rgba(20, 20, 20, 0.06), 0 2px 6px rgba(20, 20, 20, 0.04);
+  --shadow-lg:  0 18px 50px rgba(20, 20, 20, 0.10);
 }
 
-/* Theme toggle icon visibility is handled in main.css via data-theme. */
+/* Primary/gold buttons keep readable dark text on gold in light mode too */
+[data-theme="light"] .btn-primary,
+[data-theme="light"] .card-tag.gold,
+[data-theme="light"] .chip.active { color: #FFFFFF; }
 
-/* Keep serif headings warm and readable in dark mode */
+/* ---------------------------------------------------------------------------
+   Dark theme (explicit) — mirrors the premium defaults defined in :root.
+   --------------------------------------------------------------------------- */
+[data-theme="dark"] {
+  --bg:            #0F172A;
+  --bg-elevated:   #16223C;
+  --surface:       #1B2740;
+  --surface-2:     #223052;
+  --text:          #F8FAFC;
+  --text-soft:     #C7D0DE;
+  --text-muted:    #8A98B0;
+  --accent:        #D4AF37;
+  --accent-deep:   #B8962C;
+  --accent-soft:   rgba(212, 175, 55, 0.14);
+  --border:        #26324C;
+  --border-strong: #384663;
+
+  --shadow-sm:  0 1px 2px rgba(0, 0, 0, 0.35), 0 2px 10px rgba(0, 0, 0, 0.30);
+  --shadow-md:  0 8px 24px rgba(0, 0, 0, 0.40), 0 2px 8px rgba(0, 0, 0, 0.30);
+  --shadow-lg:  0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+/* Keep native form controls / scrollbars aligned to the active scheme */
 [data-theme="dark"] body { color-scheme: dark; }
+[data-theme="light"] body { color-scheme: light; }
 
-/* Newsletter card: keep dark surface legible */
-[data-theme="dark"] .newsletter-card { background: #0F0F12; }
+/* Newsletter card: keep an extra-dark surface for contrast in dark mode */
+[data-theme="dark"] .newsletter-card { background: #0A1120; }

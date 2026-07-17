@@ -4,13 +4,28 @@
   passing params to the include tag, which triggers a recursion bug in
   Jekyll 4.4's optimized-include when the param is a variable.
   Caller sets: card_url, card_title, card_excerpt, card_category,
-               card_cover, card_cover_alt, card_date, card_reading_time
+               card_categories (optional, space-joined list), card_cover,
+               card_cover_alt, card_date, card_reading_time
+
+  `data-categories` holds every slugified category so the homepage filter can
+  match posts that belong to more than one category. `data-category` is kept
+  for backward compatibility with any existing single-category consumer.
 
   Note: the cover image is rendered as a background-image <div> (not <img>)
   because <img> tags inside an include called from a for-loop over
   site.posts render incorrectly in this Jekyll/Liquid build.
 {% endcomment %}
-<article class="card post-card reveal" data-category="{{ card_category | slugify }}" itemscope itemtype="https://schema.org/BlogPosting">
+{% assign card_cats_slug = "" %}
+{% if card_categories %}
+  {% assign card_cats_list = card_categories | split: " " %}
+  {% for c in card_cats_list %}
+    {% assign c_slug = c | slugify %}
+    {% assign card_cats_slug = card_cats_slug | append: c_slug | append: " " %}
+  {% endfor %}
+{% else %}
+  {% assign card_cats_slug = card_category | slugify %}
+{% endif %}
+<article class="card post-card reveal" data-category="{{ card_category | slugify }}" data-categories="{{ card_cats_slug | strip }}" itemscope itemtype="https://schema.org/BlogPosting">
   <a class="post-card-link" href="{{ card_url | relative_url }}" aria-label="{{ card_title }}">
     <div class="post-card-media">
       <div class="media-img" style="background-image:url('{{ card_cover }}');" role="img" aria-label="{{ card_cover_alt | default: card_title }}"></div>

@@ -1,66 +1,103 @@
 ---
-# Home layout — the landing experience.
+# ============================================================================
+# Home layout — the premium author landing experience for Honey Tak.
+#
 # All collection iteration happens HERE (page/layout level). Card includes
-# read global variables (set via {% assign %} just before each include),
+# read GLOBAL variables (set via {% assign %} just before each include),
 # because passing variable params to {% include %} triggers a recursion bug
-# in Jekyll 4.4's optimized-include tag.
+# in Jekyll 4.4's optimized-include tag. This mirrors the pattern used across
+# the rest of the site (post-card, quote-card, featured-article).
+#
+# Sections, top to bottom:
+#   1. Full-width hero (title / subtitle / two CTAs)
+#   2. Latest Articles
+#   3. Quote of the Day
+#   4. Categories
+#   5. Short About Honey Tak
+#   6. Newsletter (existing include, kept for functionality parity)
+# ============================================================================
 layout: default
 ---
 
-<section class="hero has-image" aria-label="Intro"
-         style="background-image:url('{{ site.hero_image }}');"
-         role="img" aria-label="{{ site.hero_image_alt }}">
-  <div class="hero-overlay"></div>
+<!-- ===========================================================================
+     1. HERO — full-width, edge-to-edge premium banner.
+     Uses the site hero image as a subtle backdrop behind a dark gradient
+     scrim so the gold title and light subtitle stay legible.
+     ============================================================================ -->
+<section class="hero hero-home has-image" aria-labelledby="hero-title"
+         style="background-image:url('{{ site.hero_image }}');">
+  <div class="hero-overlay" aria-hidden="true"></div>
   <div class="container hero-inner reveal">
-    <p class="hero-eyebrow">{{ site.i18n[site.lang].featured }}</p>
-    <p class="hero-eyebrow">{{ site.i18n[site.lang].featured }}</p>
-    <h1 class="hero-title">{{ page.hero_title | default: "Words worth your time." }}</h1>
-    <p class="hero-subtitle">{{ page.hero_subtitle | default: "A calm corner of the web for essays and quotes — in English and Hindi." }}</p>
+    <p class="hero-eyebrow">{{ site.i18n[site.lang].author_intro }}</p>
+    <h1 class="hero-title" id="hero-title">{{ page.hero_title | default: "Honey Tak" }}</h1>
+    <p class="hero-subtitle">{{ page.hero_subtitle | default: "Words that touch the soul." }}</p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="{{ '/blogs/' | relative_url }}">{{ site.i18n[site.lang].latest }}</a>
-      <a class="btn btn-ghost" href="{{ '/about/' | relative_url }}">{{ site.i18n[site.lang].about }}</a>
+      <a class="btn btn-primary" href="{{ '/blogs/' | relative_url }}">
+        {{ page.hero_cta_primary | default: "Read Blogs" }}
+      </a>
+      <a class="btn btn-ghost" href="{{ '/quotes/' | relative_url }}">
+        {{ page.hero_cta_secondary | default: "Explore Quotes" }}
+      </a>
     </div>
   </div>
 </section>
 
-<!-- Featured article -->
-{% assign featured = site.posts | where: "featured", true | sort: "date" | reverse | first %}
-{% if featured %}
-  {% assign feat_url = featured.url %}
-  {% assign feat_title = featured.title %}
-  {% assign feat_excerpt = featured.excerpt %}
-  {% assign feat_category = featured.category %}
-  {% assign feat_cover = featured.cover %}
-  {% assign feat_cover_alt = featured.cover_alt %}
-  {% assign feat_date = featured.date %}
-  {% include featured-article.html %}
-{% endif %}
-
-<!-- Latest blogs grid -->
-<section class="latest section" aria-label="{{ site.i18n[site.lang].latest }}">
+<!-- ===========================================================================
+     2. LATEST ARTICLES — newest six posts in a responsive card grid,
+     with category filter chips (client-side, handled by theme.js).
+     ============================================================================ -->
+<section class="latest section" aria-labelledby="latest-title">
   <div class="container">
     <div class="section-head">
-      <h2 class="section-title">{{ site.i18n[site.lang].latest }}</h2>
+      <div>
+        <p class="section-eyebrow gold">{{ site.i18n[site.lang].latest }}</p>
+        <h2 class="section-title" id="latest-title">Latest Articles</h2>
+      </div>
       <a class="section-link" href="{{ '/blogs/' | relative_url }}">{{ site.i18n[site.lang].all_posts }} →</a>
     </div>
 
-    {% assign categories = site.posts | map: "category" | uniq | compact %}
-    {% if categories.size > 0 %}
+    {% comment %}
+      Posts declare `categories:` (an array). Build a flat, de-duplicated list
+      of every category across ALL posts (used by the Categories section).
+    {% endcomment %}
+    {% assign all_categories = "" | split: "" %}
+    {% for post in site.posts %}
+      {% for c in post.categories %}
+        {% assign all_categories = all_categories | push: c %}
+      {% endfor %}
+    {% endfor %}
+    {% assign all_categories = all_categories | uniq | compact %}
+
+    {% comment %}
+      Filter chips should only offer categories that actually appear in the
+      latest 6 cards shown here, so every chip has something to reveal.
+    {% endcomment %}
+    {% assign latest = site.posts | sort: 'date' | reverse %}
+    {% assign latest_six = latest | slice: 0, 6 %}
+    {% assign shown_categories = "" | split: "" %}
+    {% for post in latest_six %}
+      {% for c in post.categories %}
+        {% assign shown_categories = shown_categories | push: c %}
+      {% endfor %}
+    {% endfor %}
+    {% assign shown_categories = shown_categories | uniq | compact %}
+
+    {% if shown_categories.size > 0 %}
       <div class="chips" id="blog-filters">
         <button class="chip active" data-filter="all">{{ site.i18n[site.lang].all_posts }}</button>
-        {% for cat in categories %}
+        {% for cat in shown_categories %}
           <button class="chip" data-filter="{{ cat | slugify }}">{{ cat }}</button>
         {% endfor %}
       </div>
     {% endif %}
 
     <div class="card-grid" id="latest-grid">
-      {% assign latest = site.posts | reverse %}
-      {% for post in latest limit: 6 %}
+      {% for post in latest_six %}
         {% assign card_url = post.url %}
         {% assign card_title = post.title %}
         {% assign card_excerpt = post.excerpt %}
-        {% assign card_category = post.category %}
+        {% assign card_category = post.categories | first %}
+        {% assign card_categories = post.categories | join: ' ' %}
         {% assign card_cover = post.cover %}
         {% assign card_cover_alt = post.cover_alt %}
         {% assign card_date = post.date %}
@@ -71,35 +108,100 @@ layout: default
   </div>
 </section>
 
-<!-- Featured quotes -->
-<section class="quotes section" aria-label="{{ site.i18n[site.lang].quotes_title }}">
+<!-- ===========================================================================
+     3. QUOTE OF THE DAY — a single spotlight quote.
+     Prefers a quote from the _quotes collection (rotated daily by day-of-year);
+     falls back to a curated built-in quote if the collection is empty.
+     ============================================================================ -->
+<section class="quote-day section" aria-labelledby="qotd-title">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <div>
+        <p class="section-eyebrow gold">{{ site.i18n[site.lang].quotes_title }}</p>
+        <h2 class="section-title" id="qotd-title">Quote of the Day</h2>
+      </div>
+    </div>
+
+    {% assign qotd = nil %}
+    {% if site.quotes and site.quotes.size > 0 %}
+      {% assign q_sorted = site.quotes | sort: 'date' %}
+      {% assign day_index = 'now' | date: '%j' | plus: 0 | modulo: q_sorted.size %}
+      {% assign qotd = q_sorted[day_index] %}
+    {% endif %}
+
+    <figure class="qotd-card reveal{% if qotd.lang == 'hi' %} lang-hi{% endif %}">
+      <span class="qotd-mark" aria-hidden="true">“</span>
+      {% if qotd %}
+        <blockquote class="qotd-text">{{ qotd.content | strip_html }}</blockquote>
+        <figcaption class="qotd-author">— {{ qotd.author | default: site.author.name }}</figcaption>
+      {% else %}
+        <blockquote class="qotd-text">Words that touch the soul outlive the moment they were written.</blockquote>
+        <figcaption class="qotd-author">— {{ site.author.name }}</figcaption>
+      {% endif %}
+      <a class="qotd-link" href="{{ '/quotes/' | relative_url }}">{{ site.i18n[site.lang].quotes }} →</a>
+    </figure>
+  </div>
+</section>
+
+<!-- ===========================================================================
+     4. CATEGORIES — browse the writing by theme. Each tile shows a category
+     and how many posts it contains, linking to the Blogs page anchor.
+     ============================================================================ -->
+{% if all_categories.size > 0 %}
+<section class="categories-section section" aria-labelledby="categories-title">
   <div class="container">
     <div class="section-head">
-      <h2 class="section-title">{{ site.i18n[site.lang].quotes_title }}</h2>
-      <a class="section-link" href="{{ '/quotes/' | relative_url }}">{{ site.i18n[site.lang].quotes }} →</a>
+      <div>
+        <p class="section-eyebrow gold">{{ site.i18n[site.lang].categories }}</p>
+        <h2 class="section-title" id="categories-title">Categories</h2>
+      </div>
+      <a class="section-link" href="{{ '/blogs/' | relative_url }}">{{ site.i18n[site.lang].all_posts }} →</a>
     </div>
-    <p class="section-desc">{{ site.i18n[site.lang].quotes_desc }}</p>
 
-    <div class="quote-grid">
-      {% assign home_quotes = "" | split: "" %}
-      {% if site.quotes and site.quotes.size > 0 %}
-        {% assign home_quotes = site.quotes | sort: 'date' | reverse %}
-      {% endif %}
-      {% for q in home_quotes limit: 3 %}
-        {% assign q_url = q.url %}
-        {% assign q_title = q.title %}
-        {% assign q_content = q.content %}
-        {% assign q_author = q.author %}
-        {% assign q_lang = q.lang %}
-        {% assign q_tags = q.tags | join: " " %}
-        {% include quote-card.html %}
+    <div class="category-grid">
+      {% for cat in all_categories %}
+        {% assign cat_count = 0 %}
+        {% for post in site.posts %}
+          {% if post.categories contains cat %}
+            {% assign cat_count = cat_count | plus: 1 %}
+          {% endif %}
+        {% endfor %}
+        <a class="category-tile reveal"
+           href="{{ '/blogs/' | relative_url }}#{{ cat | slugify }}">
+          <span class="category-name">{{ cat }}</span>
+          <span class="category-count">{{ cat_count }} {% if cat_count == 1 %}article{% else %}articles{% endif %}</span>
+        </a>
       {% endfor %}
     </div>
   </div>
 </section>
+{% endif %}
 
-<!-- Author introduction -->
-{% include author-intro.html %}
+<!-- ===========================================================================
+     5. ABOUT HONEY TAK — short introduction with avatar and a link to the
+     full About page. Reuses the site author metadata from _config.yml.
+     ============================================================================ -->
+<section class="about-home section" aria-labelledby="about-title">
+  <div class="container">
+    <div class="about-home-card reveal">
+      <img class="about-home-avatar" src="{{ site.author.avatar | relative_url }}"
+           alt="{{ site.author.name }}" loading="lazy" width="120" height="120">
+      <div class="about-home-body">
+        <p class="section-eyebrow gold">{{ site.i18n[site.lang].author_intro }}</p>
+        <h2 class="section-title about-home-title" id="about-title">About Honey Tak</h2>
+        <p class="about-home-bio">{{ site.author.bio }}</p>
+        <div class="about-home-actions">
+          <a class="btn btn-primary" href="{{ '/about/' | relative_url }}">{{ site.i18n[site.lang].about }} →</a>
+          <div class="about-home-social">
+            {% if site.social.twitter %}<a href="https://twitter.com/{{ site.social.twitter }}" rel="me">Twitter</a>{% endif %}
+            {% if site.social.github %}<a href="{{ site.social.github }}" rel="me">GitHub</a>{% endif %}
+            {% if site.social.linkedin %}<a href="{{ site.social.linkedin }}" rel="me">LinkedIn</a>{% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-<!-- Newsletter (UI only) -->
+<!-- Newsletter (UI only) — kept to preserve existing functionality. -->
 {% include newsletter.html %}

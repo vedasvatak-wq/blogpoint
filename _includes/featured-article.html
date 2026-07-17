@@ -1,5 +1,13 @@
 <!-- ===========================================================================
      featured-article.html — large hero-style featured post.
+
+     NOTE: Currently UNUSED. The homepage redesign (Honey Tak) consolidated the
+     landing page into Hero → Latest Articles → Quote of the Day → Categories →
+     About. This partial is retained (not deleted) so a "Featured" spotlight can
+     be re-added later without rebuilding it. It renders nothing unless a page
+     explicitly calls {% include featured-article.html %} after setting the
+     feat_* variables below.
+
      READS GLOBAL VARIABLES set by the caller: feat_url, feat_title,
      feat_excerpt, feat_category, feat_cover, feat_date.
      ============================================================================ -->

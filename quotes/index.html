@@ -1,0 +1,28 @@
+---
+# Quotes archive — all quotes in a masonry grid.
+layout: page
+title: "Quotes"
+subtitle: "Words that stay with you"
+permalink: /quotes/
+---
+
+<div class="quote-masonry">
+  {% assign all_quotes = site.quotes | sort: 'date' | reverse %}
+  {% for q in all_quotes %}
+    {% assign q_url = q.url %}
+    {% assign q_title = q.title %}
+    {% assign q_content = q.content %}
+    {% assign q_author = q.author %}
+    {% assign q_lang = q.lang | default: 'en' %}
+    {% assign q_tags = q.tags | join: ' ' %}
+    {% assign q_image = q.image %}
+    {% assign q_image_alt = q.image_alt %}
+    {% assign q_category = q.category %}
+    {% assign q_date = q.date %}
+    {% include quote-card.html %}
+  {% endfor %}
+</div>
+
+<style>
+  .quote-masonry { margin-top: var(--space-3); }
+</style>

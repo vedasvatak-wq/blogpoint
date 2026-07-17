@@ -3,13 +3,117 @@
 layout: default
 ---
 
-<section class="section">
-  <div class="container" style="max-width: 720px;">
-    <figure class="card quote-card reveal lang-{{ page.lang | default: 'en' }}" style="padding: 3rem;">
-      <span class="quote-mark" aria-hidden="true">“</span>
-      <blockquote class="quote-text" style="font-size: 1.8rem;">{{ content | strip_html }}</blockquote>
-      {% if page.author %}<figcaption class="quote-author">— {{ page.author }}</figcaption>{% endif %}
-      <a class="section-link" href="{{ '/quotes/' | relative_url }}" style="margin-top:1rem;display:inline-block;">← {{ site.i18n[site.lang].quotes }}</a>
+<article class="quote-detail reveal" itemscope itemtype="https://schema.org/CreativeWork">
+
+  {% if page.image %}
+    <img class="quote-detail-cover" src="{{ page.image }}" alt="{{ page.image_alt | default: page.title }}"
+         loading="lazy" decoding="async" width="1200" height="630"
+         srcset="{{ page.image }}&w=800 800w, {{ page.image }}&w=1200 1200w, {{ page.image }}&w=1600 1600w"
+         sizes="(max-width: 720px) 100vw, 960px">
+  {% endif %}
+
+  <div class="container" style="max-width: 800px;">
+    <header class="quote-detail-header">
+      {% if page.category %}
+        <a class="quote-category" href="{{ '/quotes/' | relative_url }}#{{ page.category | slugify }}">
+          {{ page.category }}
+        </a>
+      {% endif %}
+      <h1 class="quote-detail-title" itemprop="headline">{{ page.title }}</h1>
+      <div class="quote-detail-meta">
+        {% if page.author %}
+          <span class="quote-detail-author" itemprop="author">{{ page.author }}</span>
+        {% endif %}
+        {% if page.date %}
+          <span class="quote-detail-date" itemprop="datePublished" content="{{ page.date | date_to_xmlschema }}">
+            {{ page.date | date: "%b %-d, %Y" }}
+          </span>
+        {% endif %}
+      </div>
+    </header>
+
+    <figure class="quote-detail-body{% if page.lang == 'hi' %} lang-hi{% endif %}">
+      <span class="quote-mark" aria-hidden="true">"</span>
+      <blockquote class="quote-text" itemprop="text">{{ content | strip_html }}</blockquote>
     </figure>
+
+    {% if page.tags and page.tags.size > 0 %}
+      <ul class="quote-tags" aria-label="Tags">
+        {% for tag in page.tags %}
+          <li><span class="mini-tag">#{{ tag }}</span></li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    <!-- Social sharing -->
+    {% include share.html %}
+
+    <!-- Previous / Next quote -->
+    {% assign sorted_quotes = site.quotes | sort: 'date' | reverse %}
+    {% assign current_index = 0 %}
+    {% for q in sorted_quotes %}
+      {% if q.url == page.url %}
+        {% assign current_index = forloop.index0 %}
+      {% endif %}
+    {% endfor %}
+
+    {% if sorted_quotes.size > 1 %}
+    {% assign prev_index = current_index | minus: 1 %}
+    {% assign next_index = current_index | plus: 1 %}
+    {% assign max_index = sorted_quotes.size | minus: 1 %}
+    <nav class="quote-nav" aria-label="Quote navigation">
+      {% if current_index > 0 %}
+        {% assign prev_q = sorted_quotes[prev_index] %}
+        <a class="quote-nav-link prev" href="{{ prev_q.url | relative_url }}">
+          <span class="quote-nav-dir">{{ site.i18n[site.lang].previous }}</span>
+          <span class="quote-nav-title">{{ prev_q.title }}</span>
+        </a>
+      {% else %}
+        <span></span>
+      {% endif %}
+
+      {% if current_index < max_index %}
+        {% assign next_q = sorted_quotes[next_index] %}
+        <a class="quote-nav-link next" href="{{ next_q.url | relative_url }}">
+          <span class="quote-nav-dir">{{ site.i18n[site.lang].next }}</span>
+          <span class="quote-nav-title">{{ next_q.title }}</span>
+        </a>
+      {% endif %}
+    </nav>
+    {% endif %}
+
+    <!-- Related quotes -->
+    {% assign related = '' | split: '' %}
+    {% for q in site.quotes %}
+      {% if q.url != page.url and q.category == page.category %}
+        {% assign related = related | push: q %}
+      {% endif %}
+    {% endfor %}
+    {% if related.size > 0 %}
+    <section class="related section" aria-label="{{ site.i18n[site.lang].related }}">
+      <div class="container">
+        <h2 class="section-title">{{ site.i18n[site.lang].related }}</h2>
+        <div class="quote-masonry">
+          {% for q in related limit: 3 %}
+            {% assign q_url = q.url %}
+            {% assign q_title = q.title %}
+            {% assign q_content = q.content %}
+            {% assign q_author = q.author %}
+            {% assign q_lang = q.lang | default: 'en' %}
+            {% assign q_tags = q.tags | join: ' ' %}
+            {% assign q_image = q.image %}
+            {% assign q_image_alt = q.image_alt %}
+            {% assign q_category = q.category %}
+            {% assign q_date = q.date %}
+            {% include quote-card.html %}
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+    {% endif %}
+
+    <a class="section-link" href="{{ '/quotes/' | relative_url }}" style="display:inline-block;margin-bottom:var(--space-5);">
+      ← {{ site.i18n[site.lang].quotes }}
+    </a>
   </div>
-</section>
+</article>

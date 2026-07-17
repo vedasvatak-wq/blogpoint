@@ -1,11 +1,42 @@
 <!-- ===========================================================================
-     share.html — social sharing buttons for a post.
+     share.html — social sharing buttons for a post or quote.
      ============================================================================ -->
 <div class="share" aria-label="{{ site.i18n[site.lang].share }}">
   <span class="share-label">{{ site.i18n[site.lang].share }}</span>
   <div class="share-buttons">
-    <a class="share-btn" data-share="twitter" href="#" aria-label="Share on Twitter">𝕏</a>
-    <a class="share-btn" data-share="linkedin" href="#" aria-label="Share on LinkedIn">in</a>
-    <a class="share-btn" data-share="copy" href="#" aria-label="Copy link">🔗</a>
+    <a class="share-btn" data-share="twitter"
+       href="https://twitter.com/intent/tweet?url={{ page.url | absolute_url | url_encode }}&text={{ page.title | url_encode }}"
+       target="_blank" rel="noopener noreferrer" aria-label="Share on Twitter">𝕏</a>
+    <a class="share-btn" data-share="linkedin"
+       href="https://www.linkedin.com/sharing/share-offsite/?url={{ page.url | absolute_url | url_encode }}"
+       target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">in</a>
+    <a class="share-btn" data-share="copy"
+       href="#" aria-label="Copy link" data-copy-url="{{ page.url | absolute_url }}">🔗</a>
   </div>
 </div>
+
+<script>
+  document.querySelectorAll('.share-btn[data-share="copy"]').forEach(function(btn) {
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+      var url = btn.getAttribute('data-copy-url') || window.location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function() {
+          btn.setAttribute('aria-label', 'Copied!');
+          setTimeout(function() { btn.setAttribute('aria-label', 'Copy link'); }, 2000);
+        });
+      } else {
+        var tmp = document.createElement('textarea');
+        tmp.value = url;
+        tmp.style.position = 'fixed';
+        tmp.style.opacity = '0';
+        document.body.appendChild(tmp);
+        tmp.select();
+        try { document.execCommand('copy'); } catch (err) {}
+        document.body.removeChild(tmp);
+        btn.setAttribute('aria-label', 'Copied!');
+        setTimeout(function() { btn.setAttribute('aria-label', 'Copy link'); }, 2000);
+      }
+    });
+  });
+</script>

@@ -98,8 +98,11 @@
         var filter = chip.getAttribute("data-filter");
         var cards = grid.querySelectorAll(".post-card");
         cards.forEach(function (card) {
-          var cat = (card.getAttribute("data-category") || "").trim();
-          var show = filter === "all" || cat === filter;
+          // Prefer the multi-category list; fall back to the single category.
+          var catsAttr = card.getAttribute("data-categories") ||
+                         card.getAttribute("data-category") || "";
+          var cats = catsAttr.trim().split(/\s+/);
+          var show = filter === "all" || cats.indexOf(filter) !== -1;
           card.style.display = show ? "" : "none";
         });
       });

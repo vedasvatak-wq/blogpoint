@@ -55,6 +55,11 @@ defaults:
       type: "pages"
     values:
       layout: "page"
+  - scope:
+      path: ""
+      type: "quotes"
+    values:
+      layout: "quote"
 
 # ----------------------------------------------------------------------------
 # Branding & author

@@ -14,8 +14,12 @@
   .featured-link { grid-template-columns: 1fr; }
   .featured-media { min-height: 240px; }
 
+  .about-home-card { gap: var(--space-3); }
+
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .footer-brand { grid-column: 1 / -1; }
+
+  .quote-masonry { column-count: 2; }
 }
 
 /* ---------------------------------------------------------------------------
@@ -51,9 +55,27 @@
   .hero-actions { flex-direction: column; align-items: stretch; }
   .hero-actions .btn { justify-content: center; }
 
+  .hero-home { min-height: auto; padding-block: clamp(4rem, 20vw, 6rem); }
+
   .card-grid, .quote-grid { grid-template-columns: 1fr; }
+  .quote-masonry { column-count: 1; }
+  .category-grid { grid-template-columns: 1fr 1fr; gap: var(--space-1); }
+  .category-tile { padding: var(--space-2); }
+
+  .quote-nav { grid-template-columns: 1fr; }
+  .quote-nav-link.next { text-align: left; }
+
+  .quote-detail-cover { max-height: 260px; }
+  .quote-detail-body { padding: var(--space-3); }
+
   .author-card { flex-direction: column; text-align: center; }
   .author-social { justify-content: center; }
+
+  /* About Honey Tak: stack avatar over text on mobile */
+  .about-home-card { flex-direction: column; text-align: center; }
+  .about-home-bio { margin-inline: auto; }
+  .about-home-actions { justify-content: center; }
+
   .footer-grid { grid-template-columns: 1fr; gap: var(--space-3); }
   .footer-bottom { flex-direction: column; }
 
@@ -66,4 +88,9 @@
 /* Show the mobile menu toggle only on small screens */
 @media (min-width: 641px) {
   .menu-toggle { display: none; }
+}
+
+/* Desktop masonry */
+@media (min-width: 1024px) {
+  .quote-masonry { column-count: 3; }
 }
